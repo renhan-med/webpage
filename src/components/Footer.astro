@@ -1,7 +1,7 @@
 ---
 import { locales, localeNames, type Locale } from '../i18n/config';
 import type { Dictionary } from '../i18n';
-import { localizedPath, navPages, type PageId } from '../i18n/routes';
+import { localizedPath, navPages, navSection, type PageId } from '../i18n/routes';
 import photoCredits from '../assets/photos/credits.json';
 import { company, displayTime, registryEntries } from '../data/company';
 import EmailText from './EmailText.astro';
@@ -18,7 +18,7 @@ const { locale, t, page } = Astro.props;
 const year = new Date().getFullYear();
 const registry = registryEntries(t.contactInfo);
 const { address } = company;
-// Photo attribution: only photos whose licence asks for it (the Pexels hero does not) are credited.
+// Photo attribution: only photos whose licence asks for it are credited (the client supplies its own photos: none do).
 const credited = photoCredits.filter((photo) => photo.attributionRequired !== false);
 const licences = [...new Map(credited.map((photo) => [photo.licence, photo.licenceUrl])).entries()];
 const sources = [
@@ -48,7 +48,7 @@ const sources = [
           {
             navPages.map((id) => (
               <li>
-                <a class="footer__link" href={localizedPath(id, locale)} aria-current={id === page ? 'page' : undefined}>
+                <a class="footer__link" href={localizedPath(id, locale)} aria-current={id === page ? 'page' : id === navSection(page) ? 'true' : undefined}>
                   {t.nav[id]}
                 </a>
               </li>
@@ -194,6 +194,7 @@ const sources = [
     font-weight: 700;
     line-height: 1.4;
     letter-spacing: 0.02em;
+    text-shadow: none;
   }
 
   .footer__link {

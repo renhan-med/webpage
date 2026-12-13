@@ -1,14 +1,19 @@
 import path from 'node:path';
 import { test } from '@playwright/test';
-import { isMobileProject, loadLazyContent, pathFor, pageIds, presetTheme, settle } from './helpers';
+import { categoryPageIds, isMobileProject, loadLazyContent, mainPageIds, pathFor, presetTheme, settle } from './helpers';
 
 /**
- * Visual smoke: full-page screenshots as artifacts (no baseline assertions) of every Polish page
+ * Visual smoke: full-page screenshots as artifacts (no baseline assertions) of every main Polish page (and three category pages)
  * and the Ukrainian home, at 390 (mobile project) and 1440 (desktop project), in both themes.
  * Output: $SCREENSHOT_DIR, or this test's output folder under test-results/.
  */
 
-const targets = [...pageIds.map((page) => ({ name: `pl-${page}`, path: pathFor(page, 'pl') })), { name: 'uk-home', path: pathFor('home', 'uk') }];
+// Main pages plus three category sub-pages: one with an offer and a gallery, one with subcategories,
+// one "offer in preparation".
+const targets = [
+  ...[...mainPageIds, categoryPageIds[0]!, 'category-orthotics' as const, 'category-kitchen' as const].map((page) => ({ name: `pl-${page}`, path: pathFor(page, 'pl') })),
+  { name: 'uk-home', path: pathFor('home', 'uk') },
+];
 
 for (const { name, path: url } of targets) {
   for (const theme of ['light', 'dark'] as const) {

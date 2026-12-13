@@ -1,11 +1,22 @@
 import { locales, defaultLocale, type Locale } from './config';
-import { slugs, pathFor, routeFor } from './slugs.mjs';
+import { slugs, mainSlugs, categorySlugs, pathFor, routeFor } from './slugs.mjs';
 
 export type PageId = keyof typeof slugs;
+export type MainPageId = keyof typeof mainSlugs;
+export type CategoryPageId = keyof typeof categorySlugs;
 export const pageIds = Object.keys(slugs) as PageId[];
 
+export function isCategoryPage(page: PageId | null): page is CategoryPageId {
+  return page !== null && Object.hasOwn(categorySlugs, page);
+}
+
 /** Pages shown in the main navigation, in order. `home` is the logo on desktop. */
-export const navPages: PageId[] = ['home', 'offer', 'rental', 'advice', 'funding', 'about', 'contact'];
+export const navPages: MainPageId[] = ['home', 'offer', 'rental', 'advice', 'funding', 'about', 'contact'];
+
+/** The navigation entry a page belongs to: category sub-pages belong to the offer. */
+export function navSection(page: PageId | null): MainPageId | null {
+  return isCategoryPage(page) ? 'offer' : page;
+}
 
 interface PathOptions {
   hash?: string;

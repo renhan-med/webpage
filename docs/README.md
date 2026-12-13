@@ -1,6 +1,6 @@
 # RenHan-med — dokumentacja dla zespołu
 
-Statyczna strona firmowa w Astro 7: 7 podstron × 3 języki (PL, EN, UK), tryb jasny i ciemny.
+Statyczna strona firmowa w Astro 7: 7 podstron + 12 podstron kategorii oferty, × 3 języki (PL, EN, UK), tryb jasny i ciemny.
 Publikowana na GitHub Pages pod **https://renhan.pl** po przejściu testów w CI.
 
 ## Start
@@ -46,6 +46,43 @@ Przed pushem warto uruchomić lokalnie `npm run check` i `npm test`.
 lub `test-results` (zrzuty ekranu i ślady), dostępne 3 dni.
 
 **Ponowna publikacja bez zmian w kodzie:** Actions → „CD Pipeline for RenHan-med Web Page” → Run workflow → `master`.
+
+## Oferta: kategorie, produkty, zdjęcia
+
+Struktura oferty to 12 kategorii (kafelki na stronie głównej, przegląd na `/oferta/`, każda ma własną podstronę
+`/oferta/<kategoria>/`). Wszystko pochodzi z danych w `src/data/categories.ts`, szablonów nie trzeba zmieniać:
+
+| Co dodać | Gdzie |
+|---|---|
+| rodzaj produktu, który firma już oferuje | `items` kategorii (lub podkategorii): nazwa w 3 językach + piktogram |
+| konkretny produkt | `products: [{ name, manufacturer, description, photo }]` w kategorii lub podkategorii |
+| podkategorię | `subcategories: [{ id, name, summary?, photo?, items?, products? }]` |
+| zdjęcie | plik do `src/assets/photos/`, `import` na górze pliku, pole `photo: { src, alt: { pl, en, uk } }`; wpis w `credits.json` |
+| nową kategorię | jedna linia w `categorySlugs` (`src/i18n/slugs.mjs`, adresy PL/EN/UK) + jeden obiekt w `categories` |
+
+- Kategoria bez `items` i `products` (również w podkategoriach) wyświetla się z oznaczeniem **„Oferta w przygotowaniu”**
+  (EN „Offer in preparation”, UK „Пропозиція в підготовці”) i zamiast „Zapytaj o sprzęt” proponuje doradztwo.
+  Gdy dodasz pierwszy produkt lub rodzaj produktu, oznaczenie znika samo.
+- Puste pola nic nie wyświetlają. Wpisujemy tylko to, co potwierdził klient (bez marek, cen i obietnic).
+- Nazwy kategorii: „Obrzęki limfatyczne i kompresjoterapia”; nigdy „odzież kompresyjna” (w żadnym języku).
+- Przycisk „Zapytaj o sprzęt” na podstronie kategorii otwiera formularz z `?topic=equipment&item=<id kategorii>`.
+
+### Zdjęcia od klienta (`src/assets/photos/`, opis w `credits.json`)
+
+Zdjęcie nigdy nie jest pokazywane szerzej niż jego rozdzielczość (`src/components/Photo.astro`), więc małe pliki
+wyświetlają się małe, a nie rozmyte. Pliki o niskiej rozdzielczości — **trzeba poprosić klienta o oryginały**
+(linki w PDF-ach w `comments/` prowadzą do plików, których nie mamy):
+
+| Plik | Szerokość | Gdzie |
+|---|---|---|
+| `kule-laski`, `balkoniki-rollatory`, `wozki`, `protezy-ortotyka`, `rehabilitacja`, `obrzeki-limfatyczne` | ok. 480–500 px | kategorie mobilności, protez, rehabilitacji, obrzęków |
+| `lozka-rehabilitacyjne`, `podnosniki-transfer`, `likwidacja-barier`, `pomoce-codzienne` | ok. 300 px | „Sypialnia i transfer”, „Schody…”, „Salon…” (miniatury) |
+| `opiekun-rodzina` | ok. 290 px | na razie nieużywane (brak pasującej kategorii) |
+
+Te pliki mają też cienkie białe brzegi / zaokrąglone rogi z eksportu PDF; w danych mają `trim: true` (zdjęcie jest
+lekko powiększone, żeby ich nie było widać). Po otrzymaniu oryginałów: podmień plik i usuń `trim`.
+W wysokiej rozdzielczości (1200–1600 px): `hero-niezaleznosc` (strona główna), `salon`, `lazienka`, `toaleta`,
+`kuchnia`, `ogrod-taras`, `schody-bariery` i pięć zdjęć ortez (podkategorie „Protezy i ortotyka”).
 
 ## Konfiguracja
 

@@ -55,13 +55,13 @@ const factors = (
   <div class="container role__grid">
     <div class="role__text">
       <SectionHeading eyebrow={funding.help.eyebrow} title={funding.help.title} id="role-title" />
-      <p>{funding.help.text}</p>
+      <p class="justify">{funding.help.text}</p>
       <ArrowLink href={localizedPath('advice', locale)}>{t.home.tiles.items.advice.link}</ArrowLink>
     </div>
     <aside class="note" aria-labelledby="note-title">
       <Icon name="ph:info" class="note__icon" aria-hidden="true" />
       <h3 id="note-title" class="note__title">{funding.help.noteTitle}</h3>
-      <p>{funding.help.note}</p>
+      <p class="justify">{funding.help.note}</p>
     </aside>
   </div>
 </section>

@@ -24,7 +24,7 @@ const { eyebrow, title, lead, pictogram, icon } = Astro.props;
     <div class="page-header__text">
       <span class="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
-      <p class="lead">{lead}</p>
+      <p class="lead lead--depth">{lead}</p>
       <slot />
     </div>
     <div class="page-header__emblem" aria-hidden="true">

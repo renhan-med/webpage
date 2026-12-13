@@ -8,6 +8,8 @@ export const pl = {
     name: 'RenHan-med',
     descriptor: 'Centrum Niezależnego Życia',
     motto: 'Od dobrego wyboru zaczyna się niezależność.',
+    /** The word of the motto set in teal on the home page (must occur in `motto`). */
+    mottoAccent: 'niezależność',
     slogan: 'Przestrzeń bez barier.',
   },
 
@@ -22,7 +24,7 @@ export const pl = {
     language: 'Język',
     languageCurrent: 'polski, zmień język',
     newTab: 'otwiera się w nowej karcie',
-    offerSections: 'Działy oferty',
+    offerSections: 'Kategorie oferty',
     logoAlt: 'Znak RenHan-med: postać na wózku w zarysie domu',
   },
 
@@ -52,7 +54,7 @@ export const pl = {
     offer: {
       title: 'Oferta: sprzęt rehabilitacyjny i dom bez barier | RenHan-med',
       description:
-        'Pięć działów oferty RenHan-med: wózki, balkoniki, chodziki, łóżka rehabilitacyjne, podnośniki, ortezy, wyposażenie łazienki i wypożyczalnia sprzętu.',
+        'Dwanaście kategorii oferty RenHan-med: od salonu, łazienki i sypialni po wózki, kule, balkoniki, ortezy i kompresjoterapię. Do tego wypożyczalnia sprzętu.',
     },
     rental: {
       title: 'Wypożyczalnia sprzętu rehabilitacyjnego | RenHan-med',
@@ -130,7 +132,8 @@ export const pl = {
 
   home: {
     hero: {
-      photoAlt: 'Kobieta na wózku w jasnym, nowoczesnym mieszkaniu, widziana z boku.',
+      photoAlt: 'Uśmiechnięta kobieta na wózku z szeroko rozłożonymi rękami nad jeziorem o zachodzie słońca.',
+      title: 'Rozwiązania, które ułatwiają codzienne życie.',
       eyebrow: 'Sprzęt rehabilitacyjny i pomocniczy',
       lead: 'W RenHan-med kupisz lub wypożyczysz sprzęt rehabilitacyjny i wyposażenie domu. Zaczynamy od rozmowy o potrzebach, a potem pomagamy wybrać rozwiązanie.',
     },
@@ -178,8 +181,8 @@ export const pl = {
     },
     offer: {
       eyebrow: 'Oferta',
-      title: 'Najważniejsze działy oferty',
-      lead: 'W każdym dziale pomagamy dobrać sprzęt do osoby i do mieszkania.',
+      title: 'Kategorie oferty',
+      lead: 'W każdej kategorii pomagamy dobrać sprzęt do osoby i do mieszkania.',
       link: 'Zobacz całą ofertę',
     },
     funding: {
@@ -199,8 +202,23 @@ export const pl = {
   offer: {
     eyebrow: 'Oferta',
     title: 'Sprzęt rehabilitacyjny i wyposażenie domu bez barier',
-    lead: 'Ofertę dzielimy na pięć działów. Konkretne marki i produkty będziemy dodawać stopniowo, dlatego o potrzebny sprzęt najlepiej zapytać.',
-    itemsLabel: 'W tym dziale',
+    lead: 'Ofertę dzielimy na dwanaście kategorii. Konkretne marki i produkty będziemy dodawać stopniowo, dlatego o potrzebny sprzęt najlepiej zapytać.',
+    itemsLabel: 'W tej kategorii',
+    inPreparation: 'Oferta w przygotowaniu',
+    inPreparationText:
+      'Produkty z tej kategorii będziemy wprowadzać stopniowo. Na razie nie mamy w niej gotowej oferty. Jeśli szukasz rozwiązania z tego obszaru, umów doradztwo: porozmawiamy o potrzebach.',
+    modelsNote: 'Konkretny model i dostępność potwierdzimy, gdy zapytasz.',
+    productsTitle: 'Produkty',
+    manufacturer: 'Producent',
+    categoryLink: 'Zobacz kategorię',
+    allCategories: 'Wszystkie kategorie oferty',
+    rentalTitle: 'Wypożyczalnia',
+    rentalText: 'Sprzęt dostępny do czasowego użytkowania. O aktualną listę zapytaj.',
+    /** Category sub-pages: {name} and {summary} come from src/data/categories.ts. */
+    categoryMeta: {
+      title: '{name} | Oferta RenHan-med',
+      description: '{name}: {summary} Oferta RenHan-med, Centrum Niezależnego Życia. Zapytaj o sprzęt lub umów doradztwo.',
+    },
     askAbout: 'Zapytaj o sprzęt',
     rentalLink: 'Zobacz wypożyczalnię',
     closing: {
@@ -416,7 +434,7 @@ export const pl = {
     },
     /** Message templates used when the form is opened from a button elsewhere on the site. */
     prefill: {
-      equipment: 'Dzień dobry, proszę o informacje o sprzęcie z działu: {item}.',
+      equipment: 'Dzień dobry, proszę o informacje o sprzęcie z kategorii: {item}.',
       equipmentGeneral: 'Dzień dobry, proszę o informacje o sprzęcie.',
       rental: 'Dzień dobry, proszę o informacje o wypożyczeniu: {item}.',
       rentalGeneral: 'Dzień dobry, proszę o informacje o wypożyczeniu sprzętu.',

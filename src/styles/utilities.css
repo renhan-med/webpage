@@ -46,6 +46,7 @@
 
 .eyebrow {
   display: block;
+  text-shadow: none;
   color: var(--gold-text);
   font-family: var(--font-sans);
   font-size: var(--text-eyebrow);
@@ -59,6 +60,41 @@
   color: var(--body);
   font-size: var(--text-lead);
   line-height: 1.55;
+}
+
+/*
+ * Longer text blocks are justified (client's request) with hyphenation in the page language
+ * (<html lang>), so the gaps between words stay even. Only from 30rem: in a phone-width column
+ * justification would open rivers. Leads and `.justify` blocks; short texts (cards, buttons,
+ * captions, labels, centred lines) stay ragged.
+ */
+@media (min-width: 30rem) {
+  .lead:not(.lead--depth),
+  .justify {
+    text-align: justify;
+    text-wrap: pretty;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+}
+
+/* Quiet depth for selected leads (page headers, the home hero). */
+.lead--depth {
+  text-shadow: var(--depth-lead);
+}
+
+/*
+ * The 3D lettering of the home headline: the text colour, a gold edge and a soft shadow
+ * (text-shadow only: the letters stay real, selectable text; no animation).
+ */
+.text-3d {
+  text-shadow: var(--depth-display);
+}
+
+/* A word set in the text-safe turquoise (AA in both themes). */
+.text-accent {
+  color: var(--primary);
 }
 
 .measure {

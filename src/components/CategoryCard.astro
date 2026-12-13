@@ -1,0 +1,223 @@
+---
+import { Icon } from 'astro-icon/components';
+import { allItems, inPreparation, type Category } from '../data/categories';
+import type { Locale } from '../i18n/config';
+import type { Dictionary } from '../i18n';
+import { localizedPath } from '../i18n/routes';
+import Photo from './Photo.astro';
+import RingIcon from './RingIcon.astro';
+
+/**
+ * One offer category as a card that links to its sub-page (the whole card is the hit area,
+ * the link's name is the category name). `detail` adds the summary and the product types
+ * (offer overview); without it the card is a photo tile (home).
+ * A category without an offer yet carries the "offer in preparation" label.
+ */
+interface Props {
+  category: Category;
+  locale: Locale;
+  t: Dictionary;
+  detail?: boolean;
+  heading?: 'h2' | 'h3';
+  /** Varies the ring's gold arcs between cards. */
+  index?: number;
+}
+
+const { category, locale, t, detail = false, heading: Heading = 'h3', index = 0 } = Astro.props;
+const preparing = inPreparation(category);
+const items = allItems(category);
+const href = localizedPath(category.page, locale);
+---
+
+<li class:list={['card', detail && 'card--detail']} id={detail ? category.id : undefined}>
+  <div class="card__media">
+    {
+      category.photo ? (
+        <Photo
+          photo={category.photo}
+          locale={locale}
+          fill
+          class="card__photo"
+          widths={[240, 320, 480, 640]}
+          sizes={detail ? '(min-width: 62rem) 24rem, (min-width: 40rem) 45vw, 7rem' : '(min-width: 68rem) 18rem, (min-width: 40rem) 30vw, 7rem'}
+        />
+      ) : (
+        <RingIcon pictogram={category.pictogram} size="lg" turn={index * 40} />
+      )
+    }
+  </div>
+  <div class="card__body">
+    <Heading class="card__title">
+      <a class="card__link" href={href}>{category.name[locale]}</a>
+    </Heading>
+    {preparing && <span class="card__status">{t.offer.inPreparation}</span>}
+    {detail && <p class="card__summary">{category.summary[locale]}</p>}
+    {
+      detail && !preparing && items.length > 0 && (
+        <p class="card__items">
+          <span class="visually-hidden">{t.offer.itemsLabel}: </span>
+          {items.map((item) => item.name[locale]).join(' · ')}
+        </p>
+      )
+    }
+    <span class="card__more" aria-hidden="true">
+      {t.offer.categoryLink}
+      <Icon name="ph:arrow-right" class="card__arrow" />
+    </span>
+  </div>
+</li>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border-bottom: 3px solid var(--gold);
+    background: var(--surface-card);
+    color: var(--body);
+    transition: transform 220ms var(--ease);
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card:has(.card__link:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .card__media {
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-soft);
+  }
+
+  .card--detail .card__media {
+    aspect-ratio: 3 / 2;
+  }
+
+  .card__media :global(.card__photo) {
+    border-radius: 0;
+  }
+
+  .card__media :global(picture) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 1.125rem 1.25rem 1rem;
+  }
+
+  .card__title {
+    font-size: clamp(1.4rem, 1.3rem + 0.4vw, 1.625rem);
+    line-height: 1.18;
+    text-shadow: none;
+  }
+
+  .card__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link's hit area. */
+  .card__link::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  .card__link:focus-visible {
+    outline: none;
+  }
+
+  .card:hover .card__link {
+    color: var(--primary);
+  }
+
+  .card__status {
+    display: inline-block;
+    align-self: flex-start;
+    white-space: nowrap;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-pill);
+    color: var(--gold-text);
+    font-size: var(--text-caption);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .card__summary,
+  .card__items {
+    font-size: var(--text-small);
+  }
+
+  .card__items {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin-top: auto;
+    color: var(--primary);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  .card__more :global(.card__arrow) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: transform 240ms var(--ease);
+  }
+
+  .card:hover :global(.card__arrow) {
+    transform: translateX(4px);
+  }
+
+  /* Phones: a row with a small square photo (the supplied files are small; never stretched). */
+  @media (max-width: 39.99rem) {
+    .card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .card__media,
+    .card--detail .card__media {
+      flex: none;
+      width: 7rem;
+      aspect-ratio: auto;
+      min-height: 7rem;
+    }
+
+    .card__body {
+      padding: 0.875rem 1rem 0.5rem;
+    }
+
+    .card__title {
+      font-size: 1.375rem;
+    }
+
+    .card__more {
+      display: none;
+    }
+  }
+</style>

@@ -1,33 +1,39 @@
 ---
-/** The turquoise and gold wave from under the house in the logo, used as a quiet separator. */
+import raw from '../assets/brand/logo-wave.svg?raw';
+
+/**
+ * The original RenHan-med wave: the gold, turquoise and navy ribbons under the house in the logo
+ * (src/assets/brand/logo-wave.svg, cut from logo-mark.svg with the same paths). Decorative only.
+ * Colours follow the logo tokens (--logo-ink/teal/gold), so the theme and the navy band apply.
+ * `stretch` fills a full-width strip: uniform scale (xMidYMax slice), so the ribbons keep the logo's
+ * proportions; the sides are cropped when the strip is wider than tall, never distorted.
+ */
 interface Props {
+  stretch?: boolean;
   class?: string;
   [attribute: string]: unknown;
 }
 
-const { class: className, ...rest } = Astro.props;
+const { stretch = false, class: className, ...rest } = Astro.props;
+const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 206 319 56';
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 ---
 
-<svg class:list={['wave', className]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false" {...rest}>
-  <path
-    class="wave__gold"
-    d="M120 86C380 34 560 40 780 76s400 44 560 2c-150 62-350 62-560 28S390 60 120 86Z"></path>
-  <path
-    class="wave__teal"
-    d="M0 70C270 12 480 18 720 56s470 48 720-10c-240 86-480 76-720 38S260 28 0 70Z"></path>
-</svg>
+<svg
+  class:list={['wave', className]}
+  viewBox={viewBox}
+  preserveAspectRatio={stretch ? 'xMidYMax slice' : 'xMidYMid meet'}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  set:html={inner}
+  {...rest}
+/>
 
 <style>
   .wave {
     width: 100%;
-    height: clamp(2.5rem, 7vw, 6rem);
-  }
-
-  .wave__teal {
-    fill: var(--teal);
-  }
-
-  .wave__gold {
-    fill: var(--gold);
+    height: auto;
+    overflow: visible;
   }
 </style>

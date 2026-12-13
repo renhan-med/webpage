@@ -1,0 +1,95 @@
+---
+import type { PictogramName } from '../assets/pictograms';
+import type { CategoryItem } from '../data/categories';
+import type { Locale } from '../i18n/config';
+import RingIcon from './RingIcon.astro';
+
+/** Product types as pictogram tiles. An item without its own pictogram shows `fallback`. */
+interface Props {
+  items: CategoryItem[];
+  locale: Locale;
+  fallback: PictogramName;
+  /** Varies the gold arcs between lists. */
+  seed?: number;
+  /** Most columns on wide screens. */
+  columns?: 1 | 2 | 3;
+  class?: string;
+}
+
+const { items, locale, fallback, seed = 0, columns = 3, class: className } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <ul class:list={['items', `items--${columns}`, className]} role="list">
+      {items.map((item, index) => (
+        <li class="item">
+          <RingIcon pictogram={item.pictogram ?? fallback} size="sm" turn={index * 47 + seed * 30} class="item__ring" />
+          <span class="item__name">{item.name[locale]}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .items {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .items--1 {
+    --columns: 1;
+  }
+
+  .items--2 {
+    --columns: 2;
+  }
+
+  .items--3 {
+    --columns: 3;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border-radius: var(--radius-md);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* A 4rem ring keeps the pictogram above 40 px. */
+  .item :global(.item__ring) {
+    --ring: 4rem;
+
+    flex: none;
+    border-radius: 50%;
+    background: var(--canvas);
+  }
+
+  .item__name {
+    min-width: 0;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 62rem) {
+    .items--3 {
+      --columns: 2;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .items {
+      --columns: 1;
+
+      gap: 0.5rem;
+    }
+  }
+</style>

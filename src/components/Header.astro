@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import type { Locale } from '../i18n/config';
 import type { Dictionary } from '../i18n';
-import { contactPath, localizedPath, navPages, type PageId } from '../i18n/routes';
+import { contactPath, localizedPath, navPages, navSection, type PageId } from '../i18n/routes';
 import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
@@ -17,6 +17,9 @@ interface Props {
 
 const { locale, t, page } = Astro.props;
 const adviceHref = contactPath(locale, 'advice');
+// A category sub-page marks its section (the offer) as current.
+const section = navSection(page);
+const current = (id: PageId) => (id === page ? 'page' : id === section ? 'true' : undefined);
 ---
 
 <header class="header band" data-header>
@@ -35,7 +38,7 @@ const adviceHref = contactPath(locale, 'advice');
                 <a
                   class="header__link"
                   href={localizedPath(id, locale)}
-                  aria-current={id === page ? 'page' : undefined}
+                  aria-current={current(id)}
                 >
                   {t.nav[id]}
                 </a>

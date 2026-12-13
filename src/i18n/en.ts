@@ -5,6 +5,7 @@ export const en = {
     name: 'RenHan-med',
     descriptor: 'Independent Living Centre',
     motto: 'Independence starts with a good choice.',
+    mottoAccent: 'Independence',
     slogan: 'Space without barriers.',
   },
 
@@ -19,7 +20,7 @@ export const en = {
     language: 'Language',
     languageCurrent: 'English, change language',
     newTab: 'opens in a new tab',
-    offerSections: 'Equipment departments',
+    offerSections: 'Equipment categories',
     logoAlt: 'RenHan-med mark: a wheelchair user inside the outline of a house',
   },
 
@@ -49,7 +50,7 @@ export const en = {
     offer: {
       title: 'Rehabilitation equipment and barrier-free home | RenHan-med',
       description:
-        'Five departments at RenHan-med: wheelchairs, walking frames, rollators, care beds, patient hoists, orthoses, bathroom aids and equipment rental.',
+        'Twelve equipment categories at RenHan-med, from the living room, bathroom and bedroom to wheelchairs, crutches, walking frames, orthoses and compression therapy. Plus equipment rental.',
     },
     rental: {
       title: 'Rehabilitation equipment rental | RenHan-med',
@@ -126,7 +127,8 @@ export const en = {
 
   home: {
     hero: {
-      photoAlt: 'A woman in a wheelchair in a bright, modern home, seen from the side.',
+      photoAlt: 'A smiling woman in a wheelchair with her arms open wide by a lake at sunset.',
+      title: 'Solutions that make everyday life easier.',
       eyebrow: 'Rehabilitation and care equipment',
       lead: 'At RenHan-med you can buy or rent rehabilitation equipment and fittings for the home. We start by talking about what you need, then help you choose.',
     },
@@ -174,8 +176,8 @@ export const en = {
     },
     offer: {
       eyebrow: 'Equipment',
-      title: 'Main equipment departments',
-      lead: 'In each department we help match the equipment to the person and to the home.',
+      title: 'Equipment categories',
+      lead: 'In every category we help match the equipment to the person and to the home.',
       link: 'See all equipment',
     },
     funding: {
@@ -195,8 +197,22 @@ export const en = {
   offer: {
     eyebrow: 'Equipment',
     title: 'Rehabilitation equipment and barrier-free home fittings',
-    lead: 'Our range has five departments. Brands and specific products will be added gradually, so the easiest way to find what you need is to ask.',
-    itemsLabel: 'In this department',
+    lead: 'Our range has twelve categories. Brands and specific products will be added gradually, so the easiest way to find what you need is to ask.',
+    itemsLabel: 'In this category',
+    inPreparation: 'Offer in preparation',
+    inPreparationText:
+      'Products in this category will be added gradually. We do not have a ready offer in it yet. If you are looking for a solution in this area, book a consultation and we will talk about your needs.',
+    modelsNote: 'We will confirm the specific model and availability when you ask.',
+    productsTitle: 'Products',
+    manufacturer: 'Manufacturer',
+    categoryLink: 'See the category',
+    allCategories: 'All equipment categories',
+    rentalTitle: 'Rental',
+    rentalText: 'Equipment available for temporary use. Ask us for the current list.',
+    categoryMeta: {
+      title: '{name} | RenHan-med equipment',
+      description: '{name}: {summary} RenHan-med, Independent Living Centre. Ask about equipment or book a consultation.',
+    },
     askAbout: 'Ask about equipment',
     rentalLink: 'See what you can rent',
     closing: {
@@ -411,7 +427,7 @@ export const en = {
         'Your e-mail program should open with the message ready. Send it from there so that it reaches us. If it did not open, write to {email} or call {phone}.',
     },
     prefill: {
-      equipment: 'Hello, I would like information about equipment from the department: {item}.',
+      equipment: 'Hello, I would like information about equipment from the category: {item}.',
       equipmentGeneral: 'Hello, I would like information about equipment.',
       rental: 'Hello, I would like information about renting: {item}.',
       rentalGeneral: 'Hello, I would like information about renting equipment.',

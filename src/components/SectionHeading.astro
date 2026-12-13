@@ -1,21 +1,28 @@
 ---
-/** Eyebrow, serif heading and optional lead: the standard start of a section. */
+import HeartDivider from './HeartDivider.astro';
+
+/**
+ * Eyebrow, serif heading and optional lead: the standard start of a section.
+ * Under the heading: a short gold rule, or (`heart`) the brand separator line–heart–line.
+ */
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
   /** Id for the heading, so the section can use `aria-labelledby`. */
   id?: string;
+  heart?: boolean;
   class?: string;
   [attribute: string]: unknown;
 }
 
-const { eyebrow, title, lead, id, class: className, ...rest } = Astro.props;
+const { eyebrow, title, lead, id, heart = false, class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['heading', className]} {...rest}>
+<div class:list={['heading', heart && 'heading--heart', className]} {...rest}>
   {eyebrow && <span class="eyebrow">{eyebrow}</span>}
   <h2 id={id}>{title}</h2>
+  {heart && <HeartDivider align="start" class="heading__heart" />}
   {lead && <p class="lead">{lead}</p>}
 </div>
 
@@ -38,6 +45,15 @@ const { eyebrow, title, lead, id, class: className, ...rest } = Astro.props;
     margin-top: 1.125rem;
     background: var(--gold);
     content: '';
+  }
+
+  .heading--heart h2::after {
+    display: none;
+  }
+
+  .heading :global(.heading__heart) {
+    width: min(100%, 18rem);
+    margin-top: 0.25rem;
   }
 
   .lead {

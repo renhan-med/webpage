@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import type { Photo } from '../data/categories';
+import type { Locale } from '../i18n/config';
+
+/**
+ * A client photo as avif/webp with a jpg fallback, never wider on screen than its own pixel width
+ * (several supplied files are only 300–500 px wide: they are shown small rather than blurred).
+ * `fill`: the photo covers its box (cards); the box itself is limited by the parent.
+ */
+interface Props {
+  photo: Photo;
+  locale: Locale;
+  sizes: string;
+  /** Candidate widths; those above the file's width are dropped. */
+  widths?: number[];
+  fill?: boolean;
+  eager?: boolean;
+  class?: string;
+}
+
+const { photo, locale, sizes, widths = [320, 480, 640, 960, 1280, 1600], fill = false, eager = false, class: className } = Astro.props;
+const own = photo.src.width;
+/** Files narrower than this are never stretched to fill a box: they keep their pixel size (centred). */
+const LOW_RES = 480;
+const lowRes = fill && own < LOW_RES;
+const candidates = [...new Set([...widths.filter((width) => width < own), own])];
+---
+
+<Picture
+  class:list={['rh-photo', fill && 'rh-photo--fill',
+    lowRes && 'rh-photo--small', photo.trim && 'rh-photo--trim', className]}
+  src={photo.src}
+  alt={photo.alt[locale]}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpg"
+  widths={candidates}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+  style={fill ? (lowRes ? `--photo-w: ${own}px; --photo-h: ${photo.src.height}px` : undefined) : `max-width: min(100%, ${own}px)`}
+/>
+
+{/* Global: <Picture> renders the <img>, which does not carry this component's scope. */}
+<style is:global>
+  .rh-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .rh-photo--fill {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /*
+   * Low-res file in a fill box: shown at (at most) its own pixel size, centred, never upscaled.
+   * The trim scale (1.08) is budgeted into the cap so the on-screen size still stays <= the file.
+   */
+  .rh-photo--fill.rh-photo--small {
+    width: auto;
+    height: auto;
+    max-width: min(100%, var(--photo-w));
+    max-height: min(100%, var(--photo-h));
+    object-fit: contain;
+    border-radius: var(--radius-md, 0.5rem);
+  }
+
+  .rh-photo--fill.rh-photo--small.rh-photo--trim {
+    max-width: min(100%, calc(var(--photo-w) / 1.08));
+    max-height: min(100%, calc(var(--photo-h) / 1.08));
+  }
+
+  /* Hides thin white edges and rounded corners left in some supplied files (see Photo.trim). */
+  .rh-photo--trim {
+    transform: scale(1.08);
+    clip-path: inset(3.75% round calc(var(--radius-lg) / 1.08));
+  }
+
+  .rh-photo--fill.rh-photo--trim:not(.rh-photo--small) {
+    clip-path: none;
+  }
+
+  picture > source {
+    display: none;
+  }
+</style>

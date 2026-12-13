@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { locales, pageIds, pathFor, settle } from './helpers';
+import { locales, mainPageIds, pathFor, settle } from './helpers';
 
 /** Mobile menu (mobile project, 390 px): open/close, aria-expanded, Escape, focus, links, focus trap. */
 
@@ -24,9 +24,9 @@ for (const locale of locales) {
 
     // Every page, in route-map order, with the current one marked.
     const links = menu.locator('nav a');
-    await expect(links).toHaveCount(pageIds.length);
+    await expect(links).toHaveCount(mainPageIds.length);
     expect(await links.evaluateAll((items) => items.map((a) => a.getAttribute('href')))).toEqual(
-      pageIds.map((id) => pathFor(id, locale)),
+      mainPageIds.map((id) => pathFor(id, locale)),
     );
     for (const link of await links.all()) await expect(link).toBeVisible();
     await expect(menu.locator('nav a[aria-current="page"]')).toHaveAttribute('href', pathFor('about', locale));

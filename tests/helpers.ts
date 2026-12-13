@@ -1,11 +1,14 @@
 import type { Page, TestInfo } from '@playwright/test';
-import { locales, defaultLocale, slugs, pathFor } from '../src/i18n/slugs.mjs';
+import { locales, defaultLocale, slugs, mainSlugs, categorySlugs, pathFor } from '../src/i18n/slugs.mjs';
 
 export type Locale = (typeof locales)[number];
 export type PageId = keyof typeof slugs;
 
 export { locales, defaultLocale, pathFor };
 export const pageIds = Object.keys(slugs) as PageId[];
+/** The main pages (navigation order) and the offer-category sub-pages. */
+export const mainPageIds = Object.keys(mainSlugs) as PageId[];
+export const categoryPageIds = Object.keys(categorySlugs) as PageId[];
 
 /** The configured site origin: the same source as astro.config.mjs. */
 // Origin only: route paths from pathFor() already carry the base path.
@@ -17,7 +20,7 @@ export interface Route {
   path: string;
 }
 
-/** Every page × locale (21 routes), from the route map in src/i18n/slugs.mjs. */
+/** Every page × locale (main pages and category sub-pages), from the route map in src/i18n/slugs.mjs. */
 export const routes: Route[] = locales.flatMap((locale) =>
   pageIds.map((page) => ({ page, locale, path: pathFor(page, locale) })),
 );

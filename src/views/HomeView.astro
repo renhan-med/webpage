@@ -3,11 +3,14 @@ import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import ArrowLink from '../components/ArrowLink.astro';
 import Button from '../components/Button.astro';
+import CategoryCard from '../components/CategoryCard.astro';
 import ContactDetails from '../components/ContactDetails.astro';
+import HeartDivider from '../components/HeartDivider.astro';
 import RingIcon from '../components/RingIcon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import StepPath from '../components/StepPath.astro';
-import heroPhoto from '../assets/photos/hero-wheelchair-home.jpg';
+import Wave from '../components/Wave.astro';
+import heroPhoto from '../assets/photos/hero-niezaleznosc.jpg';
 import { categories } from '../data/categories';
 import type { Locale } from '../i18n/config';
 import type { Dictionary } from '../i18n';
@@ -26,7 +29,7 @@ const home = t.home;
 const tiles = (
   [
     { key: 'equipment', pictogram: 'wheelchair', href: localizedPath('offer', locale) },
-    { key: 'home', pictogram: 'home-safety', href: localizedPath('offer', locale, { hash: 'home' }) },
+    { key: 'home', pictogram: 'home-safety', href: localizedPath('category-bathroom', locale) },
     { key: 'rental', pictogram: 'rental', href: localizedPath('rental', locale) },
     { key: 'advice', pictogram: 'advice', href: localizedPath('advice', locale) },
   ] as const
@@ -41,17 +44,26 @@ const stripItems = [
   { key: 'home', pictogram: 'home-safety' },
 ] as const;
 
-const departmentHref = (category: (typeof categories)[number]) =>
-  category.page ? localizedPath(category.page, locale) : localizedPath('offer', locale, { hash: category.id });
+// The motto with its key word („niezależność”) set apart, in teal.
+const { motto, mottoAccent } = t.site;
+const accentAt = motto.indexOf(mottoAccent);
+const mottoParts =
+  accentAt >= 0
+    ? { before: motto.slice(0, accentAt), accent: mottoAccent, after: motto.slice(accentAt + mottoAccent.length) }
+    : { before: motto, accent: '', after: '' };
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  <Wave class="hero__wave" stretch />
   <div class="container hero__grid">
     <div class="hero__text">
       <span class="eyebrow">{home.hero.eyebrow}</span>
-      <h1 id="hero-title">{t.site.motto}</h1>
+      <h1 id="hero-title" class="hero__title text-3d">{home.hero.title}</h1>
+      <p class="hero__motto text-3d">
+        {mottoParts.before}<span class="text-accent">{mottoParts.accent}</span>{mottoParts.after}
+      </p>
       <p class="hero__slogan">{t.site.slogan}</p>
-      <p class="lead hero__lead">{home.hero.lead}</p>
+      <p class="lead lead--depth hero__lead">{home.hero.lead}</p>
       <div class="hero__actions">
         <Button href={contactPath(locale, 'equipment')} arrow>{t.cta.askEquipment}</Button>
         <Button href={contactPath(locale, 'advice')} variant="secondary">{t.cta.bookAdvice}</Button>
@@ -64,8 +76,8 @@ const departmentHref = (category: (typeof categories)[number]) =>
       alt={home.hero.photoAlt}
       formats={['avif', 'webp']}
       fallbackFormat="jpg"
-      widths={[480, 768, 1024, 1440, 1920]}
-      sizes="(min-width: 62rem) 55vw, 100vw"
+      widths={[480, 768, 1024, 1440, 1600]}
+      sizes="(min-width: 62rem) min(50vw, 36rem), 100vw"
       loading="eager"
       fetchpriority="high"
       decoding="async"
@@ -111,6 +123,18 @@ const departmentHref = (category: (typeof categories)[number]) =>
   </div>
 </section>
 
+<section class="section categories" aria-labelledby="categories-title">
+  <div class="container">
+    <div class="categories__head">
+      <SectionHeading eyebrow={home.offer.eyebrow} title={home.offer.title} lead={home.offer.lead} id="categories-title" heart />
+      <ArrowLink href={localizedPath('offer', locale)} class="categories__all">{home.offer.link}</ArrowLink>
+    </div>
+    <ul class="categories__grid" role="list">
+      {categories.map((category, index) => <CategoryCard category={category} locale={locale} t={t} index={index} />)}
+    </ul>
+  </div>
+</section>
+
 <section class="section section--soft about" aria-labelledby="about-title">
   <div class="container about__grid">
     <div class="about__lead">
@@ -118,45 +142,14 @@ const departmentHref = (category: (typeof categories)[number]) =>
       <h2 id="about-title" class="statement">{home.about.statement}</h2>
     </div>
     <div class="about__rest">
-      <p class="about__text">{home.about.text}</p>
+      <p class="about__text justify">{home.about.text}</p>
+      <HeartDivider align="start" class="about__divider" />
       <h3 class="about__values-title">{home.about.valuesTitle}</h3>
       <ul class="about__values" role="list">
         {t.about.values.items.map((value) => <li>{value.title}</li>)}
       </ul>
       <ArrowLink href={localizedPath('about', locale)}>{home.about.link}</ArrowLink>
     </div>
-  </div>
-</section>
-
-<section class="section departments" aria-labelledby="departments-title">
-  <div class="container">
-    <div class="departments__head">
-      <SectionHeading eyebrow={home.offer.eyebrow} title={home.offer.title} lead={home.offer.lead} id="departments-title" />
-      <ArrowLink href={localizedPath('offer', locale)} class="departments__all">{home.offer.link}</ArrowLink>
-    </div>
-    <ol class="departments__list" role="list">
-      {
-        categories.map((category, index) => (
-          <li class="department">
-            <span class="department__number" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <RingIcon pictogram={category.pictogram} size="md" turn={index * 55} class="department__ring" />
-            <div class="department__text">
-              <h3 class="department__name">
-                <a href={departmentHref(category)}>{category.name[locale]}</a>
-              </h3>
-              <p class="department__items">
-                {category.items.length > 0
-                  ? category.items.map((item) => item.name[locale]).join(' · ')
-                  : category.summary[locale]}
-              </p>
-            </div>
-            <Icon name="ph:arrow-right" class="department__arrow" aria-hidden="true" />
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </section>
 
@@ -169,7 +162,7 @@ const departmentHref = (category: (typeof categories)[number]) =>
   <div class="container funding__grid">
     <div class="funding__text">
       <SectionHeading eyebrow={home.funding.eyebrow} title={home.funding.title} id="funding-title" />
-      <p class="funding__body">{home.funding.text}</p>
+      <p class="funding__body justify">{home.funding.text}</p>
       <div class="funding__actions">
         <Button href={contactPath(locale, 'funding')} arrow>{t.cta.askFunding}</Button>
         <ArrowLink href={localizedPath('funding', locale)}>{home.funding.link}</ArrowLink>
@@ -205,13 +198,36 @@ const departmentHref = (category: (typeof categories)[number]) =>
 </section>
 
 <style>
-  /* ---- Hero: text on the plain canvas, the photo beside it (never under the text) ---- */
+  /*
+   * ---- Hero: on the light grey-turquoise, text left and the photo right (photo first on phones).
+   * The motto is the dominant 3D line (client sketch); the smaller headline sits above it; „niezależność” in teal; the
+   * logo's own wave runs along the bottom, behind nothing but the background.
+   */
+  .hero {
+    /* The logo's ribbons at their own proportions (319:56 = 17.5vw), capped so tall screens do not grow the hero. */
+    --wave-height: clamp(4.5rem, 17.5vw, 11rem);
+
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-mist);
+  }
+
+  .hero :global(.hero__wave) {
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--wave-height);
+  }
+
   .hero__grid {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(2rem, 1rem + 4vw, 4.5rem);
     align-items: center;
-    padding-block: clamp(1.5rem, 1rem + 3vw, 4rem);
+    padding-block: clamp(1.5rem, 1rem + 3vw, 4rem) calc(var(--wave-height) + 1rem);
   }
 
   .hero__text {
@@ -219,13 +235,25 @@ const departmentHref = (category: (typeof categories)[number]) =>
     justify-items: start;
   }
 
-  .hero h1 {
+  .hero__title {
     margin-top: 1rem;
-    max-width: 14ch;
-    font-size: var(--text-display);
-    line-height: 1.02;
+    max-width: 26ch;
+    font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem);
+    line-height: 1.15;
   }
 
+  .hero__motto {
+    margin-top: 0.75rem;
+    max-width: 15ch;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 1.7rem + 3.3vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  /* Slogan between two thin gold lines, as in the sketch. */
   .hero__slogan {
     display: flex;
     align-items: center;
@@ -233,24 +261,25 @@ const departmentHref = (category: (typeof categories)[number]) =>
     margin-top: 1.25rem;
     color: var(--primary);
     font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.05rem);
     font-style: italic;
     font-weight: 500;
     line-height: 1.15;
   }
 
-  .hero__slogan::before {
+  .hero__slogan::before,
+  .hero__slogan::after {
     flex: none;
     width: 2.5rem;
-    height: 2px;
-    border-radius: 2px;
+    height: 1.5px;
     background: var(--gold);
     content: '';
   }
 
   .hero__lead {
     margin-top: 1.5rem;
-    max-width: 48ch;
+    max-width: 46ch;
+    text-wrap: pretty;
   }
 
   .hero__actions {
@@ -266,7 +295,7 @@ const departmentHref = (category: (typeof categories)[number]) =>
     height: auto;
     aspect-ratio: 5 / 4;
     object-fit: cover;
-    object-position: 55% 60%;
+    object-position: 38% 50%;
     border-radius: var(--radius-lg);
     border-bottom: 3px solid var(--gold);
   }
@@ -276,13 +305,13 @@ const departmentHref = (category: (typeof categories)[number]) =>
       grid-template-columns: 1fr;
     }
 
-    /* Photo first on narrow screens, cropped around the woman. */
+    /* Photo first on narrow screens. */
     .hero__grid > :global(picture) {
       order: -1;
     }
 
     .hero__grid :global(.hero__photo) {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 16 / 9;
     }
   }
 
@@ -508,6 +537,11 @@ const departmentHref = (category: (typeof categories)[number]) =>
     max-width: var(--measure);
   }
 
+  .about__rest :global(.about__divider) {
+    width: min(100%, 18rem);
+    margin-top: 0.5rem;
+  }
+
   .about__values-title {
     margin-top: 0.75rem;
     color: var(--gold-text);
@@ -553,8 +587,8 @@ const departmentHref = (category: (typeof categories)[number]) =>
     }
   }
 
-  /* ---- Departments ---- */
-  .departments__head {
+  /* ---- The twelve offer categories, each a photo tile leading to its sub-page ---- */
+  .categories__head {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem 3rem;
@@ -562,103 +596,27 @@ const departmentHref = (category: (typeof categories)[number]) =>
     justify-content: space-between;
   }
 
-  .departments__all {
+  .categories__all {
     flex: none;
   }
 
-  .departments__list {
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-    border-top: 1px solid var(--ink);
-  }
-
-  .department {
-    position: relative;
+  .categories__grid {
     display: grid;
-    grid-template-columns: 3rem auto minmax(0, 1fr) auto;
-    gap: 1.5rem;
-    align-items: center;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--hairline);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
-  .department__number {
-    color: var(--gold-text);
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: 1.438rem;
-    font-variant-numeric: lining-nums tabular-nums;
-  }
-
-  .department__text {
-    display: grid;
-    gap: 0.375rem;
-  }
-
-  .department__name {
-    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
-    letter-spacing: -0.015em;
-  }
-
-  .department__name a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: inherit;
-    text-decoration: none;
-    transition: color var(--duration) var(--ease);
-  }
-
-  .department:hover .department__name a {
-    color: var(--primary);
-  }
-
-  /* The whole row is the link's hit area. */
-  .department__name a::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
-
-  .department__name a:focus-visible {
-    outline: none;
-  }
-
-  .department:has(a:focus-visible) {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-
-  .department__items {
-    color: var(--body);
-    font-size: var(--text-small);
-  }
-
-  .department__arrow {
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-right: 0.5rem;
-    color: var(--primary);
-    transition: transform 240ms var(--ease);
-  }
-
-  .department:hover .department__arrow {
-    transform: translateX(6px);
-  }
-
-  @media (max-width: 40rem) {
-    .department {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.5rem 1rem;
-      align-items: start;
+  @media (max-width: 67.99rem) {
+    .categories__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+  }
 
-    .department__number {
-      display: none;
-    }
-
-    .department__arrow {
-      display: none;
+  @media (max-width: 39.99rem) {
+    .categories__grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
     }
   }
 
@@ -745,6 +703,11 @@ const departmentHref = (category: (typeof categories)[number]) =>
     display: grid;
     gap: 2rem;
     justify-items: start;
+  }
+
+  /* A narrow column: justified, its few words per line would leave wide gaps. */
+  .home-contact__intro :global(.lead) {
+    text-align: start;
   }
 
   @media (max-width: 55rem) {

@@ -1,14 +1,21 @@
 ---
-/** The gold line with a heart from under the logo, used as a centred break. */
+/**
+ * The brand separator from under the logo's descriptor: thin gold line, heart, thin gold line.
+ * Use it wherever it separates content: under a section heading (`align="start"` in left-aligned
+ * sections), between a statement and the motto, above the footer's legal line.
+ * The heart is turquoise, as in the logo; on the navy band the tokens switch automatically.
+ */
 interface Props {
+  /** `center` (default): both lines equal. `start`: a short line, the heart, then a long line. */
+  align?: 'center' | 'start';
   class?: string;
   [attribute: string]: unknown;
 }
 
-const { class: className, ...rest } = Astro.props;
+const { align = 'center', class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['heart', className]} aria-hidden="true" {...rest}>
+<div class:list={['heart', `heart--${align}`, className]} aria-hidden="true" {...rest}>
   <span class="heart__line"></span>
   <svg class="heart__icon" viewBox="0 0 32 28" fill="none" focusable="false">
     <path
@@ -25,21 +32,30 @@ const { class: className, ...rest } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    color: var(--gold);
+    gap: 0.875rem;
+    width: 100%;
+    color: var(--teal);
   }
 
   .heart__line {
     flex: 1;
     max-width: 9rem;
-    height: 1.5px;
-    border-radius: 2px;
+    height: 1px;
     background: var(--gold);
+  }
+
+  .heart--start {
+    justify-content: flex-start;
+  }
+
+  .heart--start .heart__line:first-child {
+    flex: none;
+    width: 2.5rem;
   }
 
   .heart__icon {
     flex: none;
-    width: 1.5rem;
+    width: 1.375rem;
     height: auto;
   }
 </style>

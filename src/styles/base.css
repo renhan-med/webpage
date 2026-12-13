@@ -55,12 +55,15 @@ h1 {
   font-size: var(--text-h1);
   line-height: 1.08;
   letter-spacing: -0.015em;
+  text-shadow: var(--depth-heading);
 }
 
 h2 {
   font-size: var(--text-h2);
   line-height: 1.12;
   letter-spacing: -0.01em;
+  /* Much quieter depth than the home headline (see --depth-heading). */
+  text-shadow: var(--depth-heading);
 }
 
 h3 {

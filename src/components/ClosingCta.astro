@@ -26,7 +26,7 @@ const { t, title, text, action, variant = 'card' } = Astro.props;
     <div class:list={['closing', `closing--${variant}`, variant === 'band' && 'band']}>
       <div class="closing__text">
         <h2 id="closing-title">{title}</h2>
-        <p>{text}</p>
+        <p class="justify">{text}</p>
       </div>
       <div class="closing__actions">
         <Button href={action.href} arrow>{action.label}</Button>

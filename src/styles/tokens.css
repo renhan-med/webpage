@@ -24,6 +24,23 @@
   --tint-home: #e8f0ee;
   --tint-rental: #eaeff6;
 
+  /* Light grey-turquoise: the home hero and other quiet accents (never large areas of body text). */
+  --surface-mist: #eaf4f5;
+
+  /*
+   * Depth (the 3D lettering the client asked for). The display depth is for the home headline only;
+   * h2 and selected leads get the much quieter variant. Shadows never replace contrast: the text
+   * colour alone passes AA on every surface.
+   */
+  --depth-edge: #c98a2e;
+  --depth-edge-deep: #a26c1f;
+  --depth-shade: 11 42 85;
+  --depth-display:
+    0 0.012em 0 var(--depth-edge), 0.008em 0.026em 0 var(--depth-edge-deep), 0.01em 0.05em 0.035em rgb(var(--depth-shade) / 0.32),
+    0 0.1em 0.22em rgb(var(--depth-shade) / 0.16);
+  --depth-heading: 0 1px 0 rgb(201 138 46 / 0.38), 0 2px 4px rgb(var(--depth-shade) / 0.12);
+  --depth-lead: 0 1px 1px rgb(var(--depth-shade) / 0.1);
+
   /* Text */
   --ink: #0b2a55;
   --body: #0b2a55;
@@ -124,6 +141,14 @@
   --tint-orthopaedics: #2a2a2b;
   --tint-home: #17302f;
   --tint-rental: #112a47;
+
+  --surface-mist: #0b2238;
+
+  --depth-edge: #d9a24a;
+  --depth-edge-deep: #8a5c1c;
+  --depth-shade: 0 0 0;
+  --depth-heading: 0 1px 0 rgb(217 162 74 / 0.3), 0 2px 5px rgb(0 0 0 / 0.45);
+  --depth-lead: 0 1px 2px rgb(0 0 0 / 0.35);
 
   --ink: #f4f0e7;
   --body: #c9d2e0;

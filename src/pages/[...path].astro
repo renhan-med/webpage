@@ -1,17 +1,22 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getDictionary } from '../i18n';
-import { staticRoutes, type PageId } from '../i18n/routes';
+import { categoryByPage } from '../data/categories';
+import { fill, getDictionary } from '../i18n';
+import { isCategoryPage, staticRoutes, type MainPageId } from '../i18n/routes';
 import AboutView from '../views/AboutView.astro';
 import AdviceView from '../views/AdviceView.astro';
+import CategoryView from '../views/CategoryView.astro';
 import ContactView from '../views/ContactView.astro';
 import FundingView from '../views/FundingView.astro';
 import HomeView from '../views/HomeView.astro';
 import OfferView from '../views/OfferView.astro';
 import RentalView from '../views/RentalView.astro';
 
-/** Every page in every language, from the route map in src/i18n (7 pages × 3 languages). */
+/**
+ * Every page in every language, from the route map in src/i18n (slugs.mjs): the main pages
+ * and one sub-page per offer category (src/data/categories.ts).
+ */
 export const getStaticPaths = (() =>
   staticRoutes().map(({ path, locale, page }) => ({
     params: { path },
@@ -28,13 +33,21 @@ const views = {
   funding: FundingView,
   about: AboutView,
   contact: ContactView,
-} satisfies Record<PageId, unknown>;
+} satisfies Record<MainPageId, unknown>;
 
 const { locale, page } = Astro.props;
 const t = getDictionary(locale);
-const View = views[page];
+const category = isCategoryPage(page) ? categoryByPage(page) : null;
+const View = isCategoryPage(page) ? null : views[page];
+
+const meta = category
+  ? {
+      title: fill(t.offer.categoryMeta.title, { name: category.name[locale] }),
+      description: fill(t.offer.categoryMeta.description, { name: category.name[locale], summary: category.summary[locale] }),
+    }
+  : t.meta[page as MainPageId];
 ---
 
-<BaseLayout locale={locale} page={page} title={t.meta[page].title} description={t.meta[page].description}>
-  <View locale={locale} t={t} />
+<BaseLayout locale={locale} page={page} title={meta.title} description={meta.description}>
+  {category ? <CategoryView locale={locale} t={t} category={category} /> : View && <View locale={locale} t={t} />}
 </BaseLayout>
