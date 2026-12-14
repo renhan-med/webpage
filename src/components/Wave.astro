@@ -5,8 +5,7 @@ import raw from '../assets/brand/logo-wave.svg?raw';
  * The original RenHan-med wave: the gold, turquoise and navy ribbons under the house in the logo
  * (src/assets/brand/logo-wave.svg, cut from logo-mark.svg with the same paths). Decorative only.
  * Colours follow the logo tokens (--logo-ink/teal/gold), so the theme and the navy band apply.
- * `stretch` fills a full-width strip: uniform scale (xMidYMax slice), so the ribbons keep the logo's
- * proportions; the sides are cropped when the strip is wider than tall, never distorted.
+ * `stretch` (unused by default) would crop it with `slice`; prefer a box sized at the logo's 319:56 ratio.
  */
 interface Props {
   stretch?: boolean;

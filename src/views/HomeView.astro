@@ -54,7 +54,7 @@ const mottoParts =
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <Wave class="hero__wave" stretch />
+  <Wave class="hero__wave" />
   <div class="container hero__grid">
     <div class="hero__text">
       <span class="eyebrow">{home.hero.eyebrow}</span>
@@ -204,8 +204,9 @@ const mottoParts =
    * logo's own wave runs along the bottom, behind nothing but the background.
    */
   .hero {
-    /* The logo's ribbons at their own proportions (319:56 = 17.5vw), capped so tall screens do not grow the hero. */
-    --wave-height: clamp(4.5rem, 17.5vw, 11rem);
+    /* The whole logo wave at its own proportions (319:56), centred; never cropped or stretched. */
+    --wave-width: min(100%, 60rem);
+    --wave-height: calc(min(100vw, 60rem) * 56 / 319);
 
     position: relative;
     overflow: hidden;
@@ -213,12 +214,12 @@ const mottoParts =
   }
 
   .hero :global(.hero__wave) {
-    overflow: hidden;
     position: absolute;
-    right: 0;
     bottom: 0;
-    left: 0;
+    left: 50%;
+    width: var(--wave-width);
     height: var(--wave-height);
+    transform: translateX(-50%);
   }
 
   .hero__grid {
