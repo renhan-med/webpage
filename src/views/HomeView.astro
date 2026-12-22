@@ -123,19 +123,15 @@ const mottoParts =
   </div>
 </section>
 
-<section class="section notice" aria-labelledby="notice-title">
-  <div class="container">
-    <div class="notice__box">
-      <h2 id="notice-title" class="notice__title">{home.offerNotice.title}</h2>
-      <p class="notice__text">{home.offerNotice.text}</p>
-    </div>
-  </div>
-</section>
-
 <section class="section categories" aria-labelledby="categories-title">
   <div class="container">
+    <span class="eyebrow">{home.offer.eyebrow}</span>
+    <div class="notice">
+      <p class="notice__title">{home.offerNotice.title}</p>
+      <p class="notice__text">{home.offerNotice.text}</p>
+    </div>
     <div class="categories__head">
-      <SectionHeading eyebrow={home.offer.eyebrow} title={home.offer.title} lead={home.offer.lead} id="categories-title" heart />
+      <SectionHeading title={home.offer.title} lead={home.offer.lead} id="categories-title" heart />
       <ArrowLink href={localizedPath('offer', locale)} class="categories__all">{home.offer.link}</ArrowLink>
     </div>
     <ul class="categories__grid" role="list">
@@ -598,12 +594,8 @@ const mottoParts =
   }
 
   .notice {
-    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 0;
-  }
-
-  .notice__box {
     max-width: 52rem;
-    margin-inline: auto;
+    margin-block: 1rem clamp(2rem, 1.5rem + 2vw, 3rem);
     padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
     border: 1px solid var(--hairline);
     border-left: 4px solid var(--gold);
@@ -612,6 +604,10 @@ const mottoParts =
   }
 
   .notice__title {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.2;
     margin-bottom: 0.5rem;
     font-size: var(--text-h3);
   }
