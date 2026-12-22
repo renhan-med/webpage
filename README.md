@@ -20,6 +20,10 @@ npm test         # testy e2e (wymaga Google Chrome)
 
 Dokumentacja dla zespołu: [`docs/README.md`](docs/README.md).
 
+## Sztuczna inteligencja
+
+Przy tworzeniu tej strony wykorzystano narzędzia sztucznej inteligencji (AI). Informacja o tym znajduje się także w stopce strony.
+
 ## Prawa
 
 © RenHan-med sp. z o.o. Treści, logo i znaki firmowe są własnością spółki.
