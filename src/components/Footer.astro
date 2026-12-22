@@ -147,8 +147,10 @@ const sources = [
           </p>
         )
       }
-      <p class="footer__ai">{t.footer.aiNote}</p>
-      {registry.length > 0 && <p>{registry.map((entry) => `${entry.label}: ${entry.value}`).join(' · ')}</p>}
+      <div class="footer__legal">
+        {registry.length > 0 && <p>{registry.map((entry) => `${entry.label}: ${entry.value}`).join(' · ')}</p>}
+        <p class="footer__ai">{t.footer.aiNote}</p>
+      </div>
     </div>
   </div>
 </footer>
@@ -244,6 +246,16 @@ const sources = [
 
   .footer__credits a:hover {
     color: var(--ink);
+  }
+
+  .footer__legal p + p {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .footer__legal {
+      text-align: right;
+    }
   }
 
   .footer__bottom {
