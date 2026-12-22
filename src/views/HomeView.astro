@@ -123,6 +123,15 @@ const mottoParts =
   </div>
 </section>
 
+<section class="section notice" aria-labelledby="notice-title">
+  <div class="container">
+    <div class="notice__box">
+      <h2 id="notice-title" class="notice__title">{home.offerNotice.title}</h2>
+      <p class="notice__text">{home.offerNotice.text}</p>
+    </div>
+  </div>
+</section>
+
 <section class="section categories" aria-labelledby="categories-title">
   <div class="container">
     <div class="categories__head">
@@ -586,6 +595,30 @@ const mottoParts =
     .about__values {
       grid-template-columns: 1fr;
     }
+  }
+
+  .notice {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 0;
+  }
+
+  .notice__box {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+    border: 1px solid var(--hairline);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-md);
+    background: var(--surface-mist);
+  }
+
+  .notice__title {
+    margin-bottom: 0.5rem;
+    font-size: var(--text-h3);
+  }
+
+  .notice__text {
+    max-width: 60ch;
+    color: var(--body);
   }
 
   /* ---- The twelve offer categories, each a photo tile leading to its sub-page ---- */

@@ -147,6 +147,7 @@ const sources = [
           </p>
         )
       }
+      <p class="footer__ai">{t.footer.aiNote}</p>
       {registry.length > 0 && <p>{registry.map((entry) => `${entry.label}: ${entry.value}`).join(' · ')}</p>}
     </div>
   </div>

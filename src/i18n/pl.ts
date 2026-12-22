@@ -179,6 +179,10 @@ export const pl = {
       valuesTitle: 'Nasze wartości',
       link: 'Poznaj RenHan-med',
     },
+    offerNotice: {
+      title: 'Nasza oferta jest w przygotowaniu.',
+      text: 'Już wkrótce przedstawimy Państwu szeroki wybór wyrobów medycznych i rozwiązań wspierających samodzielność oraz komfort życia. Zapraszamy do kontaktu.',
+    },
     offer: {
       eyebrow: 'Oferta',
       title: 'Kategorie oferty',
@@ -454,6 +458,7 @@ export const pl = {
     languagesTitle: 'Języki',
     rights: 'Wszelkie prawa zastrzeżone.',
     photoCredits: 'Zdjęcia',
+    aiNote: 'Przy tworzeniu tej strony wykorzystano narzędzia sztucznej inteligencji (AI).',
   },
 
   notFound: {

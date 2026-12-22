@@ -174,6 +174,10 @@ export const en = {
       valuesTitle: 'Our values',
       link: 'Read about RenHan-med',
     },
+    offerNotice: {
+      title: 'Our offer is being prepared.',
+      text: 'Soon we will present a wide choice of medical products and solutions that support independence and comfort of life. Please get in touch.',
+    },
     offer: {
       eyebrow: 'Equipment',
       title: 'Equipment categories',
@@ -446,6 +450,7 @@ export const en = {
     languagesTitle: 'Languages',
     rights: 'All rights reserved.',
     photoCredits: 'Photos',
+    aiNote: 'AI tools were used in creating this website.',
   },
 
   notFound: {
